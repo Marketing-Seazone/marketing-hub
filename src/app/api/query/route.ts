@@ -41,7 +41,7 @@ function mockNekt(sql: string) {
 
 export async function POST(req: NextRequest) {
   if (process.env.NODE_ENV !== "development") {
-    if (req.cookies.get("auth")?.value !== "marketingmari2026") {
+    if (!process.env.HUB_PASSWORD || req.cookies.get("auth")?.value !== process.env.HUB_PASSWORD) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
   }
